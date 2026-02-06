@@ -1,0 +1,385 @@
+/* --- Global Styles --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  background-color: #f3f4f6;
+  color: #1f2937;
+  line-height: 1.5;
+}
+
+/* --- Authentication (Login & Register) --- */
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  transition: all 0.5s ease;
+}
+
+/* Theme 1: Login (Indigo) */
+.theme-login {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+}
+
+/* Theme 2: Register (Emerald) */
+.theme-register {
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+}
+
+.login-card {
+  background: white;
+  width: 100%;
+  max-width: 400px;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  transform: translateY(0);
+  transition: transform 0.3s ease;
+}
+
+.login-card:hover {
+  transform: translateY(-5px);
+}
+
+.login-card h2 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 25px;
+  color: #111827;
+}
+
+.error-msg {
+  background-color: #fef2f2;
+  color: #dc2626;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  border: 1px solid #fecaca;
+  animation: shake 0.4s ease;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 16px;
+  background-color: #f9fafb;
+  transition: all 0.3s;
+  outline: none;
+}
+
+/* Dynamic Input Focus */
+.theme-login .login-form input:focus { border-color: #4f46e5; box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1); }
+.theme-register .login-form input:focus { border-color: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1); }
+
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Button Hovers */
+.theme-login .login-btn { background-color: #4f46e5; }
+.theme-login .login-btn:hover { background-color: #3730a3; box-shadow: 0 10px 15px rgba(79, 70, 229, 0.3); }
+
+.theme-register .login-btn { background-color: #10b981; }
+.theme-register .login-btn:hover { background-color: #059669; box-shadow: 0 10px 15px rgba(16, 185, 129, 0.3); }
+
+.login-footer {
+  margin-top: 25px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.login-footer a {
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.theme-login .login-footer a { color: #4f46e5; }
+.theme-register .login-footer a { color: #10b981; }
+
+/* --- Dashboard Styles --- */
+.dashboard-container {
+  max-width: 800px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  background: white;
+  padding: 20px 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.btn-logout {
+  background-color: #fee2e2;
+  color: #dc2626;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.btn-logout:hover {
+  background-color: #fecaca;
+}
+
+.input-group {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.task-input {
+  flex-grow: 1;
+  padding: 14px 20px;
+  border: 2px solid white;
+  border-radius: 12px;
+  font-size: 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  outline: none;
+}
+
+.task-input:focus {
+  border-color: #4f46e5;
+}
+
+.btn-add {
+  background-color: #4f46e5;
+  color: white;
+  padding: 0 25px;
+  border-radius: 12px;
+}
+
+.btn-add:hover {
+  background-color: #3730a3;
+  transform: translateY(-2px);
+}
+
+.task-card {
+  background: white;
+  margin-bottom: 12px;
+  padding: 20px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 6px solid #4f46e5;
+  transition: all 0.3s ease;
+}
+
+.task-card:hover {
+  transform: translateX(10px);
+  box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+}
+
+.task-title {
+  font-weight: 700;
+  display: block;
+}
+
+.task-status {
+  font-size: 12px;
+  color: #9ca3af;
+  text-transform: uppercase;
+}
+
+.btn-delete {
+  color: #ef4444;
+  border: 1px solid #fee2e2;
+  padding: 8px 15px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.btn-delete:hover {
+  background: #ef4444;
+  color: white;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Background & Wrapper */
+.dashboard-bg {
+    min-height: 100vh;
+    background-color: #f4f7fa;
+    background-image: radial-gradient(circle at 10% 20%, rgba(216, 241, 255, 0.4) 0%, transparent 40%),
+                      radial-gradient(circle at 90% 80%, rgba(216, 241, 255, 0.4) 0%, transparent 40%);
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 1100px;
+}
+
+/* Header Stats Bar */
+.dashboard-header-pro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.task-count-label {
+    font-size: 22px;
+    font-weight: 600;
+    color: #334155;
+    margin-right: 20px;
+}
+
+.task-count-label span { color: #94a3b8; font-weight: 400; font-size: 18px; }
+
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-right: 10px;
+    font-weight: 500;
+}
+
+.badge-warning { background: #fff1f2; color: #e11d48; border: 1px solid #ffe4e6; }
+.badge-purple { background: #f5f3ff; color: #7c3aed; border: 1px solid #ede9fe; }
+
+.logout-link { background: none; border: none; color: #64748b; cursor: pointer; font-weight: 600; }
+
+/* Main Surface Card */
+.task-surface {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+/* Filter Bar */
+.filter-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 25px;
+    border-bottom: 1px solid #f1f5f9;
+    align-items: center;
+    background: #fff;
+}
+
+.filter-tools {
+    display: flex;
+    gap: 20px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.active-filter { color: #3b82f6; cursor: pointer; }
+
+/* Mini Input inside Filter Bar */
+.mini-input-group { display: flex; gap: 8px; }
+.mini-input-group input {
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    outline: none;
+    width: 200px;
+}
+.mini-input-group button {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Table Layout Setup */
+.table-header, .pro-task-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 200px 120px 150px 50px;
+    align-items: center;
+    padding: 12px 25px;
+}
+
+.table-header {
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+/* Row Styling */
+.pro-task-row {
+    border-bottom: 1px solid #f1f5f9;
+    transition: background 0.2s;
+    background: #fff9f9; /* Soft pinkish tint like your image */
+}
+
+.pro-task-row:hover { background-color: #fef2f2; }
+
+.col-check { display: flex; align-items: center; gap: 10px; }
+.mail-icon { color: #fecaca; font-size: 14px; }
+
+.task-name { font-weight: 500; color: #1e293b; font-size: 15px; }
+
+.project-tag { color: #64748b; font-size: 14px; }
+
+.avatar-circle {
+    width: 32px;
+    height: 32px;
+    background: #3b82f6;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.status-pill {
+    font-size: 13px;
+    color: #475569;
+}
+
+.delete-icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    opacity: 0.3;
+    transition: opacity 0.2s;
+}
+
+.pro-task-row:hover .delete-icon-btn { opacity: 1; }
+
+.empty-state { padding: 40px; text-align: center; color: #94a3b8; }
